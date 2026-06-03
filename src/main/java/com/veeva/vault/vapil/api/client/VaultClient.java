@@ -23,7 +23,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.veeva.vault.vapil.api.model.VaultModel;
 import com.veeva.vault.vapil.api.model.response.ApiVersionResponse;
 import com.veeva.vault.vapil.api.model.response.VaultResponse;
-import com.veeva.vault.vapil.api.request.AuthenticationRequest;
+import com.veeva.vault.vapil.api.request.*;
 import com.veeva.vault.vapil.connector.HttpRequestConnector;
 
 import com.veeva.vault.vapil.api.model.response.AuthenticationResponse;
@@ -104,6 +104,151 @@ public class VaultClient {
 			}
 		}
 		return obj;
+	}
+
+	/**
+	 * Overload function to instantiate a new request to the Vault API endpoint.
+	 * <p>
+	 * The Vault Client Class String (i.e. Class<VaultRequest<T>.getSimpleName())  is required for all new requests.
+	 * An error is thrown if no client class string does not match any of the VaultRquest types in his library.
+	 *
+	 * @param requestClassAsString The request class by it' class simple name to instantiate
+	 * @return Object of the instantiated class
+	 */
+	public Object newRequest(String requestClassAsString) {
+
+		Class requestClass;
+
+		switch (requestClassAsString) {
+			case "AgentRequest":
+				requestClass = AgentRequest.class;
+				break;
+			case "AuthenticationRequest":
+				requestClass = AuthenticationRequest.class;
+				break;
+			case "BinderRequest":
+				requestClass = BinderRequest.class;
+				break;
+			case "BinderRoleRequest":
+				requestClass = BinderRoleRequest.class;
+				break;
+			case "BinderTemplateRequest":
+				requestClass = BinderTemplateRequest.class;
+				break;
+			case "BulkActiveWorkflowActionRequest":
+				requestClass = BulkActiveWorkflowActionRequest.class;
+				break;
+			case "BulkTranslationRequest":
+				requestClass = BulkTranslationRequest.class;
+				break;
+			case "ConfigurationMigrationRequest":
+				requestClass = ConfigurationMigrationRequest.class;
+				break;
+			case "CustomPagesRequest":
+				requestClass = CustomPagesRequest.class;
+				break;
+			case "DirectDataRequest":
+				requestClass = DirectDataRequest.class;
+				break;
+			case "DocumentAnnotationRequest":
+				requestClass = DocumentAnnotationRequest.class;
+				break;
+			case "DocumentAttachmentRequest":
+				requestClass = DocumentAttachmentRequest.class;
+				break;
+			case "DocumentEventRequest":
+				requestClass = DocumentEventRequest.class;
+				break;
+			case "DocumentLifecycleRequest":
+				requestClass = DocumentLifecycleRequest.class;
+				break;
+			case "DocumentRelationshipRequest":
+				requestClass = DocumentRelationshipRequest.class;
+				break;
+			case "DocumentRenditionRequest":
+				requestClass = DocumentRenditionRequest.class;
+				break;
+			case "DocumentRequest":
+				requestClass = DocumentRequest.class;
+				break;
+			case "DocumentRoleRequest":
+				requestClass = DocumentRoleRequest.class;
+				break;
+			case "DocumentSignatureRequest":
+				requestClass = DocumentSignatureRequest.class;
+				break;
+			case "DocumentTemplateRequest":
+				requestClass = DocumentTemplateRequest.class;
+				break;
+			case "DocumentWorkflowRequest":
+				requestClass = DocumentWorkflowRequest.class;
+				break;
+			case "DomainRequest":
+				requestClass = DomainRequest.class;
+				break;
+			case "EDLRequest":
+				requestClass = EDLRequest.class;
+				break;
+			case "FileStagingRequest":
+				requestClass = FileStagingRequest.class;
+				break;
+			case "GroupRequest":
+				requestClass = GroupRequest.class;
+				break;
+			case "JobRequest":
+				requestClass = JobRequest.class;
+				break;
+			case "LoaderRequest":
+				requestClass = LoaderRequest.class;
+				break;
+			case "LogRequest":
+				requestClass = LogRequest.class;
+				break;
+			case "MetaDataRequest":
+				requestClass = MetaDataRequest.class;
+				break;
+			case "ObjectLifecycleWorkflowRequest":
+				requestClass = ObjectLifecycleWorkflowRequest.class;
+				break;
+			case "ObjectRecordAttachmentFieldRequest":
+				requestClass = ObjectRecordAttachmentFieldRequest.class;
+				break;
+			case "ObjectRecordAttachmentRequest":
+				requestClass = ObjectRecordAttachmentRequest.class;
+				break;
+			case "ObjectRecordRequest":
+				requestClass = ObjectRecordRequest.class;
+				break;
+			case "PicklistRequest":
+				requestClass = PicklistRequest.class;
+				break;
+			case "QueryRequest":
+				requestClass = QueryRequest.class;
+				break;
+			case "SandboxRequest":
+				requestClass = SandboxRequest.class;
+				break;
+			case "SCIMRequest":
+				requestClass = SCIMRequest.class;
+				break;
+			case "SDKRequest":
+				requestClass = SDKRequest.class;
+				break;
+			case "SecurityPolicyRequest":
+				requestClass = SecurityPolicyRequest.class;
+				break;
+			case "UserRequest":
+				requestClass = UserRequest.class;
+				break;
+			default:
+				requestClass = null;
+		}
+
+		if (requestClass == null) {
+			throw new IllegalArgumentException("The parameter passed does not match a VaultRequest type.");
+		}
+
+		return newRequest(requestClass);
 	}
 
 	/**
